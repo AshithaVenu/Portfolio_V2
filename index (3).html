@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashitha Venu Mudilikulam — GIS Analyst</title>
+<meta name="description" content="GIS analyst working with satellite data, remote sensing and environmental modelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1F3B2E;--deep:#152A20;--sage:#A9C1A5;--sage2:#DCE6D6;--moss:#5F7F4B;--ivory:#F6F1E4;--card:#FBF8EF;--ochre:#C49A3A;--ink:#22302A;--muted:#566459;
+--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Newsreader',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:19px/1.6 var(--b);color:var(--ink);background:var(--ivory)}
+a{color:var(--moss)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(21,42,32,.94);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav b{font:800 20px var(--d);color:var(--ivory)}
+nav div{display:flex;gap:6px}
+nav a{font:500 15px var(--d);color:var(--sage2);text-decoration:none;padding:8px 14px;border-radius:999px}
+nav a:hover{color:#fff}
+nav a.on{background:var(--ochre);color:var(--deep)}
+.view{display:none}.view.on{display:block}
+.hero{position:relative;background:var(--forest);color:var(--ivory);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:96px;padding-bottom:104px}
+h1{font:800 clamp(44px,8vw,92px)/.98 var(--d);letter-spacing:-.025em;max-width:9em}
+.role{font:500 clamp(18px,2.4vw,24px) var(--d);color:var(--sage);margin:20px 0 18px}
+.hero p{max-width:33em;color:#E4E8DA}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font:700 16px var(--d);padding:12px 22px;border-radius:999px;text-decoration:none;border:2px solid var(--sage);color:var(--ivory)}
+.btn.main{background:var(--ochre);border-color:var(--ochre);color:var(--deep)}
+.btn:hover{transform:translateY(-2px)}
+section{padding:68px 0}
+h2{font:800 clamp(30px,4vw,44px)/1.1 var(--d);margin-bottom:10px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:40em;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{font:500 15px var(--d);background:var(--sage2);border-radius:999px;padding:6px 14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.skill{background:var(--forest);color:var(--ivory);border-radius:6px;padding:20px;border-top:4px solid var(--ochre)}
+.skill h4{font:700 17px var(--d);margin-bottom:8px;color:var(--sage)}
+.pagehead{background:var(--forest);color:var(--ivory);padding:52px 0 40px}
+.pagehead p{color:var(--sage);max-width:40em}
+h3{font:700 22px/1.25 var(--d)}
+.filters,.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px}
+.filters button,.tabs button{font:700 15px var(--d);padding:9px 18px;border-radius:999px;border:2px solid var(--forest);background:transparent;color:var(--forest);cursor:pointer}
+button[aria-pressed=true]{background:var(--forest);color:var(--ivory)}
+.group{margin-bottom:60px}
+.ghead{display:flex;gap:18px;padding:22px 24px;border-radius:6px;margin-bottom:24px;border-left:6px solid var(--ochre)}
+.group:nth-child(odd) .ghead{background:var(--sage2)}
+.group:nth-child(even) .ghead{background:#EFE4C4}
+.gnum{font:800 46px/1 var(--d);color:var(--moss)}
+.ghead p{font-size:17px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid #D8D6C2;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--moss)}
+.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--sage),var(--forest));display:grid;place-items:center;font:700 15px var(--d);color:var(--ivory);text-align:center;padding:12px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cbody{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font:500 14px var(--d);color:var(--moss)}
+.card h3{font-size:20px}
+.card p{font-size:17px;color:var(--muted);flex:1}
+.go{font:700 15px var(--d);text-decoration:none;margin-top:6px}
+.go:hover{text-decoration:underline}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
+.tl{border-left:3px solid var(--sage);padding-left:20px;margin-top:20px}
+.item{margin-bottom:22px;position:relative}
+.tl .item:before{content:"";position:absolute;left:-29px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--ochre);border:3px solid var(--forest)}
+.when{font:500 14px var(--d);color:var(--moss)}
+.item h4{font:700 18px/1.3 var(--d);margin:2px 0 4px}
+.item p{font-size:17px;color:var(--muted)}
+.panel{display:none}.panel.on{display:block}
+.cert{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.cert button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid #D8D6C2;border-radius:6px;overflow:hidden;font-size:17px;display:flex;flex-direction:column}
+.cert button:hover{border-color:var(--moss)}.cert button:focus-visible{outline:3px solid var(--ochre)}
+.cert img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:1px solid #D8D6C2}
+.cert .tx{padding:14px 18px}.cert b{font:700 16px var(--d);display:block}.cert small{font:500 14px var(--d);color:var(--moss)}
+dialog{border:0;border-radius:8px;padding:0;max-width:min(92vw,900px);background:var(--deep)}dialog::backdrop{background:rgba(10,20,15,.8)}
+dialog img{display:block;max-width:100%;max-height:82vh;margin:auto}dialog button{font:700 15px var(--d);margin:10px;padding:8px 16px;border-radius:999px;border:0;background:var(--ochre);cursor:pointer}
+.jcols{grid-template-columns:1fr 1.7fr}@media(max-width:860px){.jcols{grid-template-columns:1fr}}
+.acc details{background:var(--sage2);border-radius:6px;margin:20px 0 12px;overflow:hidden}.acc details+details{margin-top:12px}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:16px 20px;background:#C3D4BE}
+.acc summary::-webkit-details-marker{display:none}.acc summary b{font:700 18px var(--d);display:block}
+.acc summary small{font:400 15px var(--d);color:var(--muted)}.acc summary em{font:500 14px var(--d);color:var(--forest);white-space:nowrap;font-style:normal;padding-right:26px;position:relative}
+.acc summary em:after{content:"";position:absolute;right:2px;top:5px;width:8px;height:8px;border-right:2px solid var(--forest);border-bottom:2px solid var(--forest);transform:rotate(45deg);transition:transform .2s}
+.acc details[open] summary em:after{transform:rotate(-135deg);top:8px}
+.det{padding:14px 22px 18px;font-size:17px}.det ul{margin:8px 0 0 20px}.det strong{font-family:var(--d)}
+@media(max-width:600px){.acc summary{flex-direction:column;gap:4px}}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;text-align:center}
+.lang svg{width:150px;height:150px;transform:rotate(-90deg)}
+.lang circle{fill:none;stroke-width:12}
+.lang .t{stroke:var(--sage2)}
+.lang .v{stroke:var(--ochre);stroke-linecap:round;stroke-dasharray:0 1000;transition:stroke-dasharray 1.2s ease}
+.lang h4{font:700 20px var(--d);margin-top:10px}
+.lang span{font:500 16px var(--d);color:var(--moss)}
+.contact{background:var(--deep);color:var(--ivory);text-align:center;padding:56px 0}
+.contact h2{color:var(--ochre)}
+.contact p{max-width:34em;margin:0 auto 22px}
+footer{padding:18px;text-align:center;font-size:15px;color:var(--muted)}
+@media(max-width:760px){.hero .wrap{padding-top:60px;padding-bottom:64px}section{padding:48px 0}nav a{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<nav><div class="wrap"><b>AVM</b><div>
+<a href="#home" data-v="home">Home</a><a href="#projects" data-v="projects">Projects</a><a href="#resume" data-v="resume">Resume</a><a href="#contact" data-v="contact">Contact</a></div></div></nav>
+
+<main>
+<div class="view" id="v-home">
+<header class="hero"><canvas id="topo" aria-hidden="true"></canvas><div class="wrap">
+<h1>Ashitha Venu Mudilikulam</h1>
+<div class="role">GIS analyst · Remote sensing · Environmental modelling</div>
+<p>I turn satellite data into maps that explain what is changing on the ground: vegetation, fire, air quality, light, water. Every project started as a question and ended as a reproducible pipeline on GitHub.</p>
+<div class="btns"><a class="btn main" href="#projects">View projects</a><a class="btn" href="#resume">Resume</a><a class="btn" href="files/Ashitha_CV.pdf">Download CV</a></div>
+</div></header>
+<section><div class="wrap"><h2>About</h2>
+<p class="lead">I turn geospatial data into insights about our changing environment. Combining remote sensing, GIS, Python and machine learning, I work on applications ranging from land-cover mapping and biomass estimation to vegetation monitoring and environmental risk assessment. I enjoy transforming complex satellite datasets into meaningful analysis, reproducible workflows and clear visualisations.</p>
+<div class="chips"><span class="chip">Python</span><span class="chip">Google Earth Engine</span><span class="chip">Machine learning</span><span class="chip">GIS &amp; spatial analysis</span><span class="chip">Remote sensing</span><span class="chip">Time-series analysis</span><span class="chip">Data visualisation</span></div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Skills</h2>
+<div class="skills">
+<div class="skill"><h4>Desktop GIS</h4>QGIS, ArcGIS Pro, Google Earth Pro</div>
+<div class="skill"><h4>Remote sensing &amp; EO</h4>Google Earth Engine, SNAP, PolSARpro, TIMESAT</div>
+<div class="skill"><h4>Programming</h4>Python, Pydeck, Streamlit</div>
+<div class="skill"><h4>Data sources</h4>Sentinel, Landsat, MODIS, VIIRS, ERA5, OpenAQ</div></div></div></section>
+</div>
+
+<div class="view" id="v-projects">
+<div class="pagehead"><div class="wrap"><h2>Projects</h2><p>Grouped by theme. Each card links to the code or a live version.</p></div></div>
+<section><div class="wrap"><div class="filters" id="filters" role="group" aria-label="Filter projects by theme"></div><div id="groups"></div></div></section>
+</div>
+
+<div class="view" id="v-resume">
+<div class="pagehead"><div class="wrap"><h2>Resume</h2><p>Education, experience, talks, awards and languages.</p></div></div>
+<section><div class="wrap">
+<div class="tabs" id="tabs" role="group" aria-label="Resume sections"><button data-p="journey" aria-pressed="true">Journey</button><button data-p="public" aria-pressed="false">Public engagement</button><button data-p="lang" aria-pressed="false">Languages</button></div>
+
+<div class="panel on" id="p-journey"><div class="cols jcols">
+<div><h3>Education</h3><div class="tl">
+<div class="item"><h4>MSc, Geo-information Science &amp; Earth Observation for Environmental Modelling and Management</h4><span class="when">Lund University, Sweden &amp; UCLouvain, Belgium · Erasmus Mundus Scholarship</span></div>
+<div class="item"><h4>B.Sc.–M.Sc. (Integrated), Climate Change Adaptation</h4><span class="when">CCCES, Kerala Agricultural University, India</span></div>
+<div class="item"><h4>Certificate in Environmental Studies</h4><span class="when">IGNOU, India</span></div></div></div>
+<div><h3>Experience</h3><div class="acc"><details open><summary><span><b>GIS Intern</b><small>VITO, Mol, Belgium</small></span><em>July – August 2025</em></summary><div class="det"><p><strong>Project:</strong> Evaluation of GPP Model with AmeriFlux In-Situ GPP Data</p><ul><li>Improved confidence in modelled GPP across 134 AmeriFlux sites, achieving 0.73 agreement, by developing a repeatable Python workflow to compare processed geospatial products with tower-based measurements.</li></ul></div></details><details><summary><span><b>Research Assistant</b><small>College of Forestry, Kerala Agricultural University (KAU)</small></span><em>Feb 2024 – Jul 2024</em></summary><div class="det"><p><strong>Project:</strong> Remote sensing based analysis of Urban Heat Island (UHI) and mapping hotspots of major Municipal Corporations in Kerala</p><ul><li>Identified UHI hotspots across 6 municipal corporations, achieving ~1 °C agreement between Landsat-derived land surface temperature and ground measurements, using Landsat in QGIS to map and rank hotspots.</li></ul></div></details><details><summary><span><b>Research Intern</b><small>Indian Institute of Space Science and Technology (IIST)</small></span><em>Dec 2022 – Dec 2023</em></summary><div class="det"><p><strong>Project:</strong> Biomass estimation of Mumbai mangroves using optical and microwave satellite remote sensing</p><ul><li>Estimated above-ground biomass of Mumbai mangroves with R² of 0.65, measured against field data, by combining optical indices with SAR backscatter and polarimetric features from SNAP and PolSARpro in regression models.</li></ul></div></details><details><summary><span><b>Intern</b><small>Kerala Forest Research Institute (KFRI)</small></span><em>Aug 2022 – Sep 2022</em></summary><div class="det"><p><strong>Project:</strong> Landslide Hazard Mapping of districts in Kerala</p><ul><li>Delivered hazard maps for 3 districts, measured by agreement with a landslide inventory, by digitising and weighting 8 thematic layers in ArcGIS (weighted multi-criteria overlay); presented at SURC 2023 (Azim Premji University).</li></ul></div></details><details><summary><span><b>Project Assistant</b><small>Kites Foundation – Haritha Keralam Mission</small></span><em>Nov 2021 – Dec 2021</em></summary><div class="det"><p><strong>Project:</strong> Perunthode-Valiyathode Eco-restoration Project</p><ul><li>Mapped a 10 km² watershed using 1,000 GPS points collected through field surveys.</li></ul></div></details></div></div>
+</div></div>
+
+<div class="panel" id="p-public">
+<div class="cols">
+<div class="item"><span class="when">YouthMappers</span><h4>Navigating Master’s Scholarships</h4><p>A talk on applying for and securing master’s scholarships.</p></div>
+<div class="item"><span class="when">SURC 2023 · Azim Premji University, Bengaluru</span><h4>Landslide Hazard Mapping of Districts in Kerala</h4><p>Presented at the Science Undergraduate Research Conference, 8–9 December 2023.</p></div></div>
+<h3 style="margin-top:34px">Awards &amp; certifications</h3>
+<div class="cert" id="certs"></div></div>
+
+<div class="panel" id="p-lang"><div class="langs" id="langs"></div></div>
+</div></section>
+</div>
+</main>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Let’s work together</h2>
+<p>Open to research collaborations, geospatial analysis work and roles in environmental data science.</p>
+<div class="btns" style="justify-content:center"><a class="btn main" href="mailto:as3707mu-s@student.lu.se">Email me</a><a class="btn" href="https://www.linkedin.com/in/ashitha-venu-mudilikulam-62b92218b">LinkedIn</a><a class="btn" href="https://github.com/AshithaVenu">GitHub</a></div></div></section>
+<dialog id="lb" aria-label="Certificate"><img alt="Certificate"><button type="button">Close</button></dialog>
+<footer>© Copyright 2026 Ashitha Venu Mudilikulam</footer>
+
+<script>
+const GH="https://github.com/AshithaVenu/";
+const groups=[
+{n:"01",t:"Earth Observation & Environmental Monitoring",d:"Satellite imagery, vegetation dynamics and land-cover change.",p:[
+{t:"Finland Data Centre Time-Lapse",k:"Satellite time series",d:"A seven-month satellite time-lapse of the changing landscape at Muhos, Finland, the site of a planned Google data centre.",img:"images/finland-timelapse.gif",l:GH+"REPO-NAME"},
+{t:"Sweden’s Autumn Vegetation Transition",k:"Phenology · Python",d:"Visualising how Sweden’s vegetation shifts through autumn using satellite data and Python.",img:"images/sweden-autumn.gif",l:GH+"REPO-NAME"},
+{t:"Drought Severity Index, 2026",k:"Google Earth Engine · MODIS",d:"Combined MODIS NDVI with ET/PET anomalies into a DSI-style drought map for 2026, using 2001–2025 as the historical baseline.",img:"images/drought-dsi.png",l:GH+"REPO-NAME"},
+{t:"Time-Series Analysis of Vegetation Productivity",k:"TIMESAT · NDVI",d:"Seasonal metrics from TIMESAT reveal how land covers respond to climate variability and drought.",img:"images/vegetation-productivity.png",l:GH+"Time-Series-Analysis-of-Vegetation-Productivity-"},
+{t:"South Asia Nighttime Lights, 2014–2025",k:"Google Earth Engine · VIIRS",d:"Night-time light dynamics across South Asia from DMSP-OLS and VIIRS data.",img:"images/South-Asia-Nighttime-Lights.gif",l:GH+"South-Asia-Nighttime-Lights"}]},
+{n:"02",t:"Climate, Hazards & Risk",d:"Visualising fire events and environmental risks.",p:[
+{t:"Burned Area Mapping, Northern Portugal",k:"Sentinel-2 · Random Forest",d:"A burned-area mapping approach built and validated with Sentinel-2 imagery and Random Forest classification.",img:"images/burned-area-portugal.jpeg",l:GH+"Burned-area-mapping-in-Northern-Portugal"},
+{t:"Flood-Prone Road Maintenance, Khuzestan",k:"ArcGIS Pro",d:"GIS-based assessment of road maintenance costs in flood-prone areas of Khuzestan, Iran.",img:"images/flood-road-khuzestan.png"}]},
+{n:"03",t:"Atmosphere & Air Quality",d:"Remote sensing, environmental datasets and air-quality modelling.",p:[
+{t:"Delhi Winter Smog Explorer",k:"Pydeck · Streamlit",d:"An interactive 3D map of hourly PM2.5 across ~90 Delhi stations, November 2025 to January 2026. Scrub the timeline or press play.",img:"images/delhi-winter-smog-explorer.png",l:"https://delhi-winter-smog---air-quality-explorer-5uvbhlgn7vmbksp73b7fb.streamlit.app/",lt:"Explore the map"},
+{t:"Machine Learning-Based Air Quality Prediction",k:"Sentinel-5P · MODIS AOD · ERA5",d:"Surface pollutant estimates from satellite, meteorology and OpenAQ data, producing national-scale maps for data-scarce regions.",img:"images/air-quality-prediction.png",l:GH+"Machine-Learning-Based-Air-Quality-Prediction"}]},
+{n:"04",t:"Ecosystems & Landscape Analysis",d:"Ecosystems, agricultural landscapes and biomass.",p:[
+{t:"Field Margin Quantification, Wallonia",k:"VHR multisource data",d:"Quantified and characterised field margins across agricultural landscapes in Wallonia, Belgium.",img:"images/field-margin-wallonia.jpg"},
+{t:"Mumbai Mangrove Biomass Estimation",k:"Optical · SAR",d:"Above-ground biomass of Mumbai’s mangroves estimated by fusing optical and microwave satellite data.",img:"images/biomass-mangroves.jpg",l:GH+"Biomass-estimation-using-optical-and-microwave-satellite-remote-sensing"}]},
+{n:"05",t:"Cartography & Geospatial Storytelling",d:"Creative mapping and unconventional cartographic approaches.",p:[
+{t:"One Ocean: the Antarctic Circumpolar Current",k:"Spilhaus projection",d:"An animated Spilhaus map that shows the world’s oceans as one connected body of water.",img:"images/one-ocean-spilhaus.gif",l:GH+"REPO-NAME"},
+{t:"Denmark’s Coastline Through Its Lighthouses",k:"Cartography",d:"Exploring Denmark’s coast through the lighthouses that mark it.",img:"images/denmark-lighthouses.png",l:GH+"REPO-NAME"}]}];
+const F=document.getElementById("filters"),G=document.getElementById("groups");
+G.innerHTML=groups.map((g,i)=>`<div class="group" data-g="${i}"><div class="ghead"><div class="gnum">${g.n}</div><div><h3>${g.t}</h3><p>${g.d}</p></div></div><div class="grid">${g.p.map(p=>`<article class="card"><div class="thumb"><img src="${p.img}" alt="${p.t}" loading="lazy"></div><div class="cbody"><span class="tag">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p>${p.l?`<a class="go" href="${p.l}">${p.lt||"View repository"}</a>`:""}</div></article>`).join("")}</div></div>`).join("");
+G.querySelectorAll("img").forEach(im=>im.addEventListener("error",()=>{im.parentNode.textContent=im.alt}));
+F.innerHTML=`<button aria-pressed="true" data-f="all">All</button>`+groups.map((g,i)=>`<button aria-pressed="false" data-f="${i}">${g.n} ${g.t.split(" & ")[0]}</button>`).join("");
+F.onclick=e=>{const b=e.target.closest("button");if(!b)return;F.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));G.querySelectorAll(".group").forEach(el=>el.hidden=!(b.dataset.f==="all"||el.dataset.g===b.dataset.f))};
+// languages
+const L=[["English","C2"],["German","A1"],["Hindi","B2"],["Malayalam","C2"]],lv={A1:1,A2:2,B1:3,B2:4,C1:5,C2:6},C=2*Math.PI*54;
+document.getElementById("langs").innerHTML=L.map(([n,l])=>`<div class="lang"><svg viewBox="0 0 150 150" role="img" aria-label="${n} ${l}"><circle class="t" cx="75" cy="75" r="54"/><circle class="v" cx="75" cy="75" r="54" data-f="${lv[l]/6*C}" data-c="${C}"/></svg><h4>${n}</h4><span>${l}</span></div>`).join("");
+function fillRings(){document.querySelectorAll(".lang .v").forEach(c=>{c.style.strokeDasharray="0 1000";requestAnimationFrame(()=>requestAnimationFrame(()=>c.style.strokeDasharray=c.dataset.f+" 1000"))})}
+// certificates (add jpgs to images/certificates/)
+const CE=[["Erasmus Mundus Scholarship","MSc in Geo-information Science & Earth Observation, 2024","erasmus-mundus"],["Rajapuraskar Award","Bharat Scouts and Guides, 2015","rajapuraskar"],["Introduction & Intermediate Python","DataCamp, Feb 2026","datacamp-python"],["Training on FME","GIM, Oct 2025","fme-gim"],["UAVs in Precision Agriculture","University of Twente (ITC), Feb 2025","uav-twente"],["GIS for Climate Action","ESRI Academy, Dec 2023","esri-climate-action"],["Using spatial data for Biodiversity","UNDP, Jul 2023","undp-biodiversity"]];
+const lb=document.getElementById("lb");
+document.getElementById("certs").innerHTML=CE.map(([t,d,f])=>`<button type="button" data-src="images/certificates/${f}.jpg" aria-label="View certificate: ${t}"><img src="images/certificates/${f}.jpg" alt="Certificate: ${t}" loading="lazy"><span class="tx"><b>${t}</b><small>${d}</small></span></button>`).join("");
+document.querySelectorAll("#certs img").forEach(im=>im.addEventListener("error",()=>im.remove()));
+document.getElementById("certs").onclick=e=>{const b=e.target.closest("button");if(!b||!b.querySelector("img"))return;lb.querySelector("img").src=b.dataset.src;lb.showModal()};
+lb.onclick=e=>{if(e.target===lb||e.target.tagName==="BUTTON")lb.close()};
+// resume tabs
+document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.p));
+if(b.dataset.p==="lang")fillRings()};
+// router
+function route(){let v=(location.hash||"#home").slice(1);const contact=v==="contact";if(!["home","projects","resume"].includes(v))v="home";
+document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===(contact?"contact":v)));
+if(contact)document.getElementById("contact").scrollIntoView();else scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+// topographic contours with slow drift
+(function(){const cv=document.getElementById("topo"),x=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;let W,H,t=0;
+function size(){const r=devicePixelRatio||1,b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0)}
+const blobs=[[.82,.35,.9,0],[.15,.95,.7,2]];
+function draw(){x.clearRect(0,0,W,H);const S=Math.max(W,H);
+blobs.forEach(([cx,cy,sc,ph],bi)=>{for(let k=1;k<=7;k++){const base=k*S*.1*sc;x.beginPath();
+for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,r=base*(1+.13*Math.sin(3*a+t+ph+k*.12)+.08*Math.sin(5*a-t*.7+k*.2)+.05*Math.sin(2*a+t*.5));
+const px=cx*W+Math.cos(a)*r*1.25+Math.sin(t*.4+ph)*14,py=cy*H+Math.sin(a)*r*.9+Math.cos(t*.3+ph)*10;i?x.lineTo(px,py):x.moveTo(px,py)}
+x.closePath();const major=k%4===0;x.strokeStyle=major?"rgba(196,154,58,.45)":"rgba(169,193,165,.14)";x.lineWidth=major?1.4:1;x.stroke()}});
+if(!still){t+=.003;requestAnimationFrame(draw)}}
+size();draw();addEventListener("resize",()=>{size();if(still)draw()})})();
+</script></body></html>
